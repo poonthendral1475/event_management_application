@@ -1,0 +1,43 @@
+<div class="container my-5">
+  <div class="mb-4">
+    <h2><%= @user.name %>'s Profile</h2>
+  </div>
+
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h4 class="card-title mb-3">Events Created</h4>
+
+      <% if @created_events.any? %>
+        <ul class="list-group list-group-flush">
+          <% @created_events.each do |event| %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <%= link_to event.title, event_path(event), class: "text-decoration-none" %>
+              <span class="b"><%= event.scheduled_at.strftime("%b %d, %Y") %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-muted mb-0">No events created yet.</p>
+      <% end %>
+    </div>
+  </div>
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h4 class="card-title mb-3">Events Attending</h4>
+
+      <% if @event_attendees.any? %>
+        <ul class="list-group list-group-flush">
+          <% @event_attendees.each do |attendee_record| %>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <%= link_to attendee_record.event.title, event_path(attendee_record.event), class: "text-decoration-none" %>
+              <span class=" text-dark"><%= attendee_record.event.scheduled_at.strftime("%b %d, %Y") %></span>
+            </li>
+          <% end %>
+        </ul>
+      <% else %>
+        <p class="text-muted mb-0">Not registered for any events yet.</p>
+      <% end %>
+    </div>
+  </div>
+
+</div>

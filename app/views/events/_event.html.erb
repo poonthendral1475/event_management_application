@@ -1,0 +1,14 @@
+<div class="col">
+  <div class="card h-100">
+    <div class="card-body">
+      <h5 class="card-title"><%= link_to event.title, event_path(event), class: "text-decoration-none" %></h5>
+      <p class="card-text"><%= truncate(event.description, length: 100) %></p>
+    </div>
+    <ul class="list-group list-group-flush small">
+      <li class="list-group-item"><strong>Scheduled:</strong> <%= formatted_event_date(event) %></li>
+      <li class="list-group-item"><strong>Category:</strong> <%= event.category.name %></li>
+      <li class="list-group-item"><strong>Created by:</strong> <%= event.user.name %></li>
+      <li class="list-group-item"> <strong>Tags:</strong> <%= event.tags.map(&:name).join(", ") %></li>
+    </ul>
+  </div>
+</div>

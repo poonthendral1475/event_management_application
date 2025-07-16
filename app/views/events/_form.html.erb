@@ -1,0 +1,70 @@
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 90vh;">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow-sm border-0">
+      <div class="card-body p-4">
+        <h4 class="mb-4 text-center">Create Event</h4>
+
+        <%= form_with(model: @event, local: true) do |f| %>
+
+          <% if @event.errors.any? %>
+            <div class="alert alert-danger py-2 px-3 mb-3 small">
+              <p>Please fix the following</p>
+              <ul class="mb-0 small ps-3">
+                <% @event.errors.full_messages.each do |msg| %>
+                  <li><%= msg %></li>
+                <% end %>
+              </ul>
+            </div>
+          <% end %>
+
+          <div class="mb-2">
+            <%= f.label :user_id, "Created By", class: "form-label small mb-1" %>
+            <%= f.collection_select :user_id, User.all, :id, :name, { prompt: "Select user" }, class: "form-select form-select-sm" %>
+          </div>
+
+          <div class="mb-2">
+            <%= f.label :title, class: "form-label small mb-1" %>
+            <%= f.text_field :title, class: "form-control form-control-sm", placeholder: "Title" %>
+          </div>
+
+          <div class="mb-2">
+            <%= f.label :description, class: "form-label small mb-1" %>
+            <%= f.text_area :description, rows: 3, class: "form-control form-control-sm", placeholder: "Description" %>
+          </div>
+
+          <div class="mb-2">
+            <%= f.label :scheduled_at, "Scheduled At", class: "form-label small mb-1 d-block" %>
+            <div class="d-flex flex-wrap gap-1">
+              <%= f.datetime_select :scheduled_at,
+                                    { default: Time.current, discard_seconds: true },
+                                    { class: "form-select form-select-sm w-auto" } %>
+            </div>
+          </div>
+
+
+          <div class="mb-2">
+            <%= f.label :category_id, "Category", class: "form-label small mb-1" %>
+            <%= f.collection_select :category_id, Category.all, :id, :name, { prompt: "Choose category" }, class: "form-select form-select-sm" %>
+          </div>
+
+          <div class="mb-2">
+            <%= f.label :tag_ids, "Tags", class: "form-label small mb-1 d-block" %>
+            <div class="d-flex flex-wrap gap-2">
+              <% Tag.all.each do |tag| %>
+                <div class="form-check form-check-inline">
+                  <%= check_box_tag "event[tag_ids][]", tag.id, @event.tag_ids.include?(tag.id), id: "event_tag_ids_#{tag.id}", class: "form-check-input" %>
+                  <%= label_tag "event_tag_ids_#{tag.id}", tag.name, class: "form-check-label small" %>
+                </div>
+              <% end %>
+            </div>
+          </div>
+
+          <div class="text-end mt-3">
+            <%= f.submit "Save", class: "btn btn-sm btn-primary px-4" %>
+          </div>
+
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

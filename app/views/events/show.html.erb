@@ -1,0 +1,41 @@
+<div class="container my-5">
+
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h2 class="card-title mb-3"><%= @event.title %></h2>
+      <p class="card-text"><%= @event.description %></p>
+      <ul class="list-group list-group-flush small">
+        <li class="list-group-item"><strong>Scheduled:</strong> <%= formatted_event_date(@event) %></li>
+        <li class="list-group-item"><strong>Category:</strong> <%= @event.category.name %></li>
+        <li class="list-group-item"><strong>Created by:</strong> <%= @event.user.name %></li>
+        <li class="list-group-item"><strong>Tags:</strong> <%= @event.tags.map(&:name).join(", ") %></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card mb-4 shadow-sm">
+    <div class="card-body">
+      <h4 class="card-title mb-3">Attendees</h4>
+      <%= render partial: "attendees", locals: { attendees: @event_attendees, event: @event } %>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Register to this Event</h5>
+
+      <%= form_with url: event_event_attendees_path(@event), method: :post, local: true do %>
+        <div class="row g-2 align-items-center">
+          <div class="col-md-6">
+            <%= label_tag :user_id, "Select your name", class: "form-label" %>
+            <%= select_tag :user_id, options_from_collection_for_select(User.all, :id, :name), class: "form-select" %>
+          </div>
+          <div class="col-md-auto">
+            <%= submit_tag "Register", class: "btn btn-success mt-4 mt-md-0" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+</div>

@@ -1,0 +1,27 @@
+<div class="container my-5">
+  <h2 class="mb-4">All Categories</h2>
+
+  <% @categories.each do |category| %>
+    <div class="card mb-4 shadow-sm">
+      <div class="card-body">
+        <h4 class="card-title mb-3 text-primary"><%= category.name %></h4>
+
+        <% if category.events.any? %>
+          <ul class="list-group list-group-flush">
+            <% category.events.each do |event| %>
+              <li class="list-group-item d-flex justify-content-between align-items-start">
+                <div>
+                  <strong><%= link_to event.title, event_path(event), class: "text-decoration-none" %></strong><br>
+                  <small class="text-muted">Scheduled at: <%= event.scheduled_at.strftime("%b %d, %Y %l:%M %p") %></small>
+                </div>
+                <%= link_to "View", event_path(event), class: "btn btn-sm btn-outline-primary" %>
+              </li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-muted">No events in this category.</p>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
+</div>
